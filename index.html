@@ -827,7 +827,7 @@
   const advisorIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: text-bottom; margin-right: 4px;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`;
 
 
-  // 全局變數
+  
   let systemBotName = "智能客服";
   let pendingFileObj = null;
   let lastClientDate = "";
@@ -1888,7 +1888,7 @@ function switchTab(tabId) {
       let senderHeaderHtml = "";
       let isStaffLineMsg = false;
 
-      // 解析群組內或人員 LINE 介入的【發訊者：...】標籤
+      
       const senderMatch = cleanMsgText.match(/^\s*【發訊者：(.*?)】\s*\n?/);
       if (senderMatch) {
         const senderLabel = senderMatch[1].trim();
@@ -2049,7 +2049,7 @@ function switchTab(tabId) {
   }
 
 
-  // 客戶端發送與防抖邏輯
+  
   function handleClientKeyPress(event) {
     if (event.isComposing || event.keyCode === 229) return;
     if (event.key === "Enter" && !event.shiftKey) {
@@ -2365,7 +2365,7 @@ function switchTab(tabId) {
     msgContainer.scrollTop = msgContainer.scrollHeight;
   }
   
-  // 動態同步手機實際可視高度與位移（修正 iOS 鍵盤彈出白屏與任意縮放跑版）
+  
   function syncAppViewport() {
     const vv = window.visualViewport;
     const h = Math.floor(vv ? vv.height : window.innerHeight);
