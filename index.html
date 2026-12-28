@@ -1850,6 +1850,7 @@ function switchTab(tabId) {
     }
    
     renderChatHistory(localChatCache[userId] || []);
+    scrollToBottom();
     renderUserList();
   }
 
@@ -1901,7 +1902,8 @@ function switchTab(tabId) {
         }
       }
 
-      const isRight = (msg.sender === 'ai' || msg.sender === 'admin' || isStaffLineMsg);
+      const isSystemAutoSend = cleanMsgText.includes("會計系統自動發送訊息");
+      const isRight = (msg.sender === 'ai' || msg.sender === 'admin' || isStaffLineMsg || isSystemAutoSend);
       const wrapper = document.createElement('div');
       wrapper.className = 'msg-wrapper ' + (isRight ? 'right' : 'left');
 
@@ -1909,7 +1911,7 @@ function switchTab(tabId) {
       const bubble = document.createElement('div');
       bubble.classList.add('msg-bubble');
      
-      if (isStaffLineMsg || msg.sender === 'admin') {
+      if (isStaffLineMsg || msg.sender === 'admin' || isSystemAutoSend) {
         bubble.classList.add('msg-admin');
       } else if (msg.sender === 'client') {
         bubble.classList.add('msg-client');
